@@ -7,15 +7,15 @@
       content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0"
     />
     <meta http-equiv="X-UA-Compatible" content="ie=edge" />
-    <title>Mesto</title>
-    <script type="module" crossorigin src="./assets/index-BH16xifM.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-BEao-Vn5.css">
+    <title>Mesto</title>
+    <script type="module" crossorigin src="./assets/index-DV3ysefb.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DiFPIhKb.css">
   </head>
   <body class="page">
     <div class="page__content">
       <header class="header page__section">
         <img
-          src="./assets/logo-C_QQpFK1.svg"
+          src="./assets/logo-DQ1BIEMY.svg"
           alt="Логотип проекта место"
           class="logo header__logo"
         />
@@ -34,12 +34,7 @@
           <button class="profile__add-button" type="button"></button>
         </section>
         <section class="places page__section">
-          <form class="mesto-config" style="color: white">
-            <label>Группа Mesto <input name="cohort" required /></label>
-            <label>Токен Mesto <input name="token" type="password" required /></label>
-            <button type="submit">Подключить API</button>
-          </form>
-          <p class="mesto-status" role="status" style="color: white"></p>
+          <p class="mesto-status" role="status"></p>
           <ul class="places__list"></ul>
         </section>
       </main>
@@ -51,7 +46,7 @@
         <div class="popup__content">
           <button type="button" class="popup__close"></button>
           <h3 class="popup__title">Редактировать профиль</h3>
-          <form class="popup__form" name="edit-profile">
+          <form class="popup__form" name="edit-profile" novalidate>
             <label class="popup__label">
               <input
                 type="text"
@@ -59,7 +54,9 @@
                 id="user-name"
                 class="popup__input popup__input_type_name"
                 placeholder="Имя"
+                required minlength="2" maxlength="40" pattern="[a-zA-Zа-яА-ЯёЁ \-]+" data-error-message="Используйте буквы, дефисы и пробелы." aria-describedby="user-name-error"
               />
+              <span id="user-name-error" class="popup__error" aria-live="polite"></span>
             </label>
             <label class="popup__label">
               <input
@@ -68,11 +65,13 @@
                 id="user-description"
                 class="popup__input popup__input_type_description"
                 placeholder="Занятие"
+                required minlength="2" maxlength="200" aria-describedby="user-description-error"
               />
+              <span id="user-description-error" class="popup__error" aria-live="polite"></span>
             </label>
             <button
               type="submit"
-              class="button popup__button"
+              class="button popup__button popup__button_disabled" disabled
             >
               Сохранить
             </button>
@@ -84,7 +83,7 @@
         <div class="popup__content">
           <button type="button" class="popup__close"></button>
           <h3 class="popup__title">Новое место</h3>
-          <form class="popup__form" name="new-place">
+          <form class="popup__form" name="new-place" novalidate>
             <label class="popup__label">
               <input
                 type="text"
@@ -92,7 +91,9 @@
                 id="place-name"
                 class="popup__input popup__input_type_card-name"
                 placeholder="Название"
+                required minlength="2" maxlength="30" pattern="[a-zA-Zа-яА-ЯёЁ \-]+" data-error-message="Используйте буквы, дефисы и пробелы." aria-describedby="place-name-error"
               />
+              <span id="place-name-error" class="popup__error" aria-live="polite"></span>
             </label>
             <label class="popup__label">
               <input
@@ -101,11 +102,13 @@
                 id="place-link"
                 class="popup__input popup__input_type_url"
                 placeholder="Ссылка на картинку"
+                required aria-describedby="place-link-error"
               />
+              <span id="place-link-error" class="popup__error" aria-live="polite"></span>
             </label>
             <button
               type="submit"
-              class="button popup__button"
+              class="button popup__button popup__button_disabled" disabled
             >
               Создать
             </button>
@@ -121,26 +124,11 @@
         </div>
       </div>
 
-<!--      <div class="popup popup_type_remove-card">-->
-<!--        <div class="popup__content">-->
-<!--          <button type="button" class="popup__close"></button>-->
-<!--          <h3 class="popup__title">Вы уверены?</h3>-->
-<!--          <form class="popup__form" name="remove-card" novalidate>-->
-<!--            <button-->
-<!--              type="submit"-->
-<!--              class="button popup__button"-->
-<!--            >-->
-<!--              Да-->
-<!--            </button>-->
-<!--          </form>-->
-<!--        </div>-->
-<!--      </div>-->
-
       <div class="popup popup_type_edit-avatar">
         <div class="popup__content">
           <button type="button" class="popup__close"></button>
           <h3 class="popup__title">Обновить аватар</h3>
-          <form class="popup__form" name="edit-avatar">
+          <form class="popup__form" name="edit-avatar" novalidate>
             <label class="popup__label">
               <input
                 type="url"
@@ -148,11 +136,13 @@
                 id="user-avatar"
                 class="popup__input popup__input_type_avatar"
                 placeholder="Ссылка на изображение"
+                required aria-describedby="user-avatar-error"
               />
+              <span id="user-avatar-error" class="popup__error" aria-live="polite"></span>
             </label>
             <button
               type="submit"
-              class="button popup__button"
+              class="button popup__button popup__button_disabled" disabled
             >
               Сохранить
             </button>
@@ -171,7 +161,7 @@
         </div>
       </div>
     </div>
-
+
 
     <template id="card-template">
       <li class="places__item card">
